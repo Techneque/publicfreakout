@@ -1,0 +1,14 @@
+# private_relay modmail ping for anyone
+is_first_user_reply: true
+subject (includes): 'is permanently banned from'
+author:
+    is_banned: true
+mod_action:
+    moderator_name: 'cm-devvit'
+    mod_action_type: 'banuser'
+    action_within: '60 days'
+private_reply: |
+    u/{{author}} was banned automatically by a bot, anyone may reply.
+signoff: false
+priority: 10
+---
