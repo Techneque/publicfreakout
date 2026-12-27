@@ -1,0 +1,77 @@
+---
+# Rule 1: Remove submissions with race/ethnicity or sexual orientation/gender identity
+# descriptors in the title.
+type: submission
+is_edited: false
+title (regex):
+  # Race & ethnicity (standalone)
+  - '\b(?:caucasians?|african[ -]americans?|asian[ -]americans?|black[ -]americans?|white[ -]americans?|native[ -]americans?|american[ -]indians?|first[ -]nations|hispanics?|latinos?|latinas?|latinx|latines?|chicanos?|chicanas?|asians|pacific[ -]islanders?|polynesians?|aboriginals?|inuit|maori|māori|romani|gyps(?:y|ies)|arabs?|biracial|multiracial|interracial|mixed[ -]race|non[ -]?whites?|bipoc|people of colou?r|person of colou?r|(?:dark|light|brown|black|fair)[ -]skinned)\b'
+  - '(?<!\ball )\b(?:blacks|whites)\b'
+  # Sexual orientation & gender identity (standalone)
+  - '\blgbt(?:q(?:ia|2s)?)?(?:\+|\b)'
+  - '\b(?:gays?|lesbians?|bisexuals?|pansexuals?|asexuals?|aromantics?|demisexuals?|homosexuals?|heterosexuals?|queers?|transgender(?:ed)?|transsexuals?|transvestites?|trans(?:man|men|woman|women|masc|femme?)|non[ -]?binary|enby|genderqueer|genderfluid|agender|intersex|two[ -]spirit|cisgender|cis[ -]?het)\b'
+  # Context-aware: ambiguous descriptors paired with person/role nouns
+  - '\b(?:black|white|brown|yellow|colou?red|asian|indigenous|native|mixed|ethnic|minorit(?:y|ies)|trans|bi|straight|cis)\b[ -](?:(?:young|younger|old|older|elderly|senior|teen|teenage|middle[ -]aged|male|female|armed|unarmed|local|homeless|drunk|intoxicated|angry|irate|rude|crazy|unhinged|violent|innocent|suspected|alleged|off[ -]duty|former|ex|rich|poor|wealthy|pregnant|tall|short|big|fat|little)[ -])?(?:man|men|woman|women|person|people|folks?|guys?|gals?|girls?|boys?|kids?|child(?:ren)?|teens?|teenagers?|youths?|adults?|males?|females?|lad(?:y|ies)|gentleman|gentlemen|dudes?|bros?|chicks?|individuals?|couples?|famil(?:y|ies)|crowds?|groups?|mobs?|gangs?|suspects?|victims?|attackers?|assailants?|thie(?:f|ves)|robbers?|shooters?|shoplifters?|protesters?|protestors?|activists?|rioters?|citizens?|residents?|neighbou?rs?|strangers?|friends?|partners?|spouses?|husbands?|wi(?:fe|ves)|boyfriends?|girlfriends?|parents?|moms?|mothers?|dads?|fathers?|sons?|daughters?|brothers?|sisters?|uncles?|aunts?|grandmas?|grandpas?|elders?|seniors?|communit(?:y|ies)|voters?|students?|customers?|shoppers?|passengers?|tourists?|immigrants?|refugees?|homeless|bystanders?|classmates?|roommates?|colleagues?|co[ -]?workers?|cops?|officers?|police(?:man|men|woman|women)?|deput(?:y|ies)|troopers?|sheriffs?|guards?|drivers?|motorists?|cyclists?|pedestrians?|workers?|employees?|managers?|boss(?:es)?|ceos?|doctors?|nurses?|teachers?|professors?|lawyers?|attorneys?|judges?|prosecutors?|defendants?|inmates?|prisoners?|politicians?|senators?|mayors?|governors?|presidents?|candidates?|chefs?|waiters?|waitress(?:es)?|servers?|cashiers?|clerks?|baristas?|bartenders?|landlords?|tenants?|actors?|actress(?:es)?|singers?|artists?|influencers?|streamers?|youtubers?|athletes?|players?|coach(?:es)?|referees?|soldiers?|veterans?|firefighters?|paramedics?|pilots?|priests?|pastors?|karens?|boomers?)\b'
+  # Context-aware: predicate form (e.g., "coworker is trans", "driver who is black")
+  - '\b(?:man|men|woman|women|person|people|guy|girl|boy|kid|teen|driver|cop|officer|neighbou?r|co[ -]?worker|worker|teacher|doctor|student|customer|suspect|victim)\b (?:who is|who''s|that is|that''s|is) (?:black|white|brown|asian|indigenous|trans|bi|cis|straight(?! (?:up|out|from|to|ahead|away|into)\b))\b'
+action: remove
+action_reason: "Protected-class descriptor in title: {{match}}"
+moderators_exempt: true
+modmail_subject: "Post removed for prohibited title descriptor (u/{{author}})"
+modmail: |
+  A post was automatically removed for a prohibited descriptor in the title.
+
+  - **Submitter:** u/{{author}}
+  - **Title:** {{title}}
+  - **Matched term:** {{match}}
+  - **Link:** {{permalink}}
+message_subject: "Your post on r/{{subreddit}} was removed (title guidelines)"
+message: |
+  Hi u/{{author}},
+
+  Your post **"{{title}}"** in r/{{subreddit}} was automatically removed because the title matched a prohibited descriptor: **"{{match}}"**.
+
+  **Not allowed in post titles:**
+  - Race or ethnicity descriptors
+  - Sexual orientation or gender identity descriptors
+
+  You are welcome to **repost** with a revised title that follows these guidelines. If you believe your post was removed in error, please message the moderators via modmail and we will be happy to review it.
+
+---
+# Rule 2: Check original title on crossposts (catches cases where the crossposter
+# wrote a clean title, since crosspost_title rules are skipped on non-crossposts).
+type: crosspost submission
+is_edited: false
+crosspost_title (regex):
+  # Race & ethnicity (standalone)
+  - '\b(?:caucasians?|african[ -]americans?|asian[ -]americans?|black[ -]americans?|white[ -]americans?|native[ -]americans?|american[ -]indians?|first[ -]nations|hispanics?|latinos?|latinas?|latinx|latines?|chicanos?|chicanas?|asians|pacific[ -]islanders?|polynesians?|aboriginals?|inuit|maori|māori|romani|gyps(?:y|ies)|arabs?|biracial|multiracial|interracial|mixed[ -]race|non[ -]?whites?|bipoc|people of colou?r|person of colou?r|(?:dark|light|brown|black|fair)[ -]skinned)\b'
+  - '(?<!\ball )\b(?:blacks|whites)\b'
+  # Sexual orientation & gender identity (standalone)
+  - '\blgbt(?:q(?:ia|2s)?)?(?:\+|\b)'
+  - '\b(?:gays?|lesbians?|bisexuals?|pansexuals?|asexuals?|aromantics?|demisexuals?|homosexuals?|heterosexuals?|queers?|transgender(?:ed)?|transsexuals?|transvestites?|trans(?:man|men|woman|women|masc|femme?)|non[ -]?binary|enby|genderqueer|genderfluid|agender|intersex|two[ -]spirit|cisgender|cis[ -]?het)\b'
+  # Context-aware: ambiguous descriptors paired with person/role nouns
+  - '\b(?:black|white|brown|yellow|colou?red|asian|indigenous|native|mixed|ethnic|minorit(?:y|ies)|trans|bi|straight|cis)\b[ -](?:(?:young|younger|old|older|elderly|senior|teen|teenage|middle[ -]aged|male|female|armed|unarmed|local|homeless|drunk|intoxicated|angry|irate|rude|crazy|unhinged|violent|innocent|suspected|alleged|off[ -]duty|former|ex|rich|poor|wealthy|pregnant|tall|short|big|fat|little)[ -])?(?:man|men|woman|women|person|people|folks?|guys?|gals?|girls?|boys?|kids?|child(?:ren)?|teens?|teenagers?|youths?|adults?|males?|females?|lad(?:y|ies)|gentleman|gentlemen|dudes?|bros?|chicks?|individuals?|couples?|famil(?:y|ies)|crowds?|groups?|mobs?|gangs?|suspects?|victims?|attackers?|assailants?|thie(?:f|ves)|robbers?|shooters?|shoplifters?|protesters?|protestors?|activists?|rioters?|citizens?|residents?|neighbou?rs?|strangers?|friends?|partners?|spouses?|husbands?|wi(?:fe|ves)|boyfriends?|girlfriends?|parents?|moms?|mothers?|dads?|fathers?|sons?|daughters?|brothers?|sisters?|uncles?|aunts?|grandmas?|grandpas?|elders?|seniors?|communit(?:y|ies)|voters?|students?|customers?|shoppers?|passengers?|tourists?|immigrants?|refugees?|homeless|bystanders?|classmates?|roommates?|colleagues?|co[ -]?workers?|cops?|officers?|police(?:man|men|woman|women)?|deput(?:y|ies)|troopers?|sheriffs?|guards?|drivers?|motorists?|cyclists?|pedestrians?|workers?|employees?|managers?|boss(?:es)?|ceos?|doctors?|nurses?|teachers?|professors?|lawyers?|attorneys?|judges?|prosecutors?|defendants?|inmates?|prisoners?|politicians?|senators?|mayors?|governors?|presidents?|candidates?|chefs?|waiters?|waitress(?:es)?|servers?|cashiers?|clerks?|baristas?|bartenders?|landlords?|tenants?|actors?|actress(?:es)?|singers?|artists?|influencers?|streamers?|youtubers?|athletes?|players?|coach(?:es)?|referees?|soldiers?|veterans?|firefighters?|paramedics?|pilots?|priests?|pastors?|karens?|boomers?)\b'
+  # Context-aware: predicate form (e.g., "coworker is trans", "driver who is black")
+  - '\b(?:man|men|woman|women|person|people|guy|girl|boy|kid|teen|driver|cop|officer|neighbou?r|co[ -]?worker|worker|teacher|doctor|student|customer|suspect|victim)\b (?:who is|who''s|that is|that''s|is) (?:black|white|brown|asian|indigenous|trans|bi|cis|straight(?! (?:up|out|from|to|ahead|away|into)\b))\b'
+action: remove
+action_reason: "Protected-class descriptor in crosspost title: {{match}}"
+moderators_exempt: true
+modmail_subject: "Crosspost removed for prohibited title descriptor (u/{{author}})"
+modmail: |
+  A crosspost was automatically removed for a prohibited descriptor in the original crossposted title.
+
+  - **Submitter:** u/{{author}}
+  - **Post title:** {{title}}
+  - **Matched term (original title):** {{match}}
+  - **Link:** {{permalink}}
+message_subject: "Your crosspost on r/{{subreddit}} was removed (title guidelines)"
+message: |
+  Hi u/{{author}},
+
+  Your crosspost **"{{title}}"** in r/{{subreddit}} was automatically removed because the original post's title matched a prohibited descriptor: **"{{match}}"**.
+
+  **Not allowed in post titles (including crossposted titles):**
+  - Race or ethnicity descriptors
+  - Sexual orientation or gender identity descriptors
+
+  You are welcome to **repost** the content directly with a revised title that follows these guidelines. If you believe your post was removed in error, please message the moderators via modmail and we will be happy to review it.
