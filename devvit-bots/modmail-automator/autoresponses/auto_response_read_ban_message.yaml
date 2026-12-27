@@ -1,1 +1,6 @@
 auto_response_read_ban_message
+# when users reply to ban message with "?+?+?+?, what did I say, what was my comment, what did I do, etc etc," user would receive an auto reply by a bot encourating the user to read the ban message again which will link to their offending comment
+Will auto triger after a priority of 10
+will auto respond then archive
+if user states "I don't see the comment will respond with, click on the blue link that says 'your comment' or open it in a browser. If it was removed by Reddit it will not be visible and you should contact the reddit admins to restore your comment.
+
